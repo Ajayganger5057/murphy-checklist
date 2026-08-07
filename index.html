@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Technical Analysis of the Financial Markets — Study Checklist</title>
+<style>
+  :root{
+    --bg: #12140f;
+    --panel: #1a1d16;
+    --panel-border: #2c2f24;
+    --ink: #eae6d9;
+    --ink-dim: #9a9788;
+    --gold: #c9a24b;
+    --gold-dim: #7a6633;
+    --green: #7fae6a;
+    --rule: #2c2f24;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family: 'Iowan Old Style','Georgia',serif;
+    padding:32px 16px 80px;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+
+  header{
+    border-bottom:1px solid var(--rule);
+    padding-bottom:20px;
+    margin-bottom:8px;
+  }
+  .eyebrow{
+    font-family:'Courier New',monospace;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 8px;
+  }
+  h1{
+    font-size:26px;
+    line-height:1.25;
+    margin:0 0 6px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .sub{
+    color:var(--ink-dim);
+    font-size:14px;
+    font-family:'Courier New',monospace;
+    margin:0;
+  }
+
+  .progress-bar{
+    position:sticky;
+    top:0;
+    background:var(--bg);
+    padding:16px 0 12px;
+    z-index:5;
+    border-bottom:1px solid var(--rule);
+    margin-bottom:20px;
+  }
+  .progress-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+  .progress-label{font-family:'Courier New',monospace;font-size:12px;color:var(--ink-dim);letter-spacing:.05em;}
+  .progress-count{font-family:'Courier New',monospace;font-size:12px;color:var(--gold);}
+  .track{height:3px;background:var(--panel-border);border-radius:2px;overflow:hidden;}
+  .fill{height:100%;background:var(--gold);width:0%;transition:width .3s ease;}
+
+  .part-title{
+    font-family:'Courier New',monospace;
+    font-size:11px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--gold-dim);
+    margin:36px 0 12px;
+    padding-top:4px;
+  }
+  .part-title span{color:var(--gold);}
+
+  .chapter{
+    background:var(--panel);
+    border:1px solid var(--panel-border);
+    border-radius:6px;
+    margin-bottom:10px;
+    overflow:hidden;
+  }
+
+  .chapter-head{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:14px 16px;
+    cursor:pointer;
+    user-select:none;
+  }
+  .chapter-head:hover{background:rgba(201,162,75,0.04);}
+
+  .box{
+    flex:0 0 auto;
+    width:18px;height:18px;
+    margin-top:2px;
+    border:1.5px solid var(--gold-dim);
+    border-radius:3px;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .15s ease;
+    cursor:pointer;
+    background:transparent;
+  }
+  .box.sub-box{width:15px;height:15px;border-color:#4a4a3c;}
+  .box svg{width:11px;height:11px;opacity:0;transform:scale(.6);transition:all .12s ease;}
+  .box.sub-box svg{width:9px;height:9px;}
+  .box.checked{background:var(--gold);border-color:var(--gold);}
+  .box.checked svg{opacity:1;transform:scale(1);}
+  .box.checked svg path{stroke:var(--bg);}
+  .box.sub-box.checked{background:var(--green);border-color:var(--green);}
+
+  .chapter-title{
+    font-size:16px;
+    font-weight:600;
+    line-height:1.4;
+    flex:1;
+  }
+  .chapter-title.done{color:var(--ink-dim);text-decoration:line-through;text-decoration-color:var(--gold-dim);}
+
+  .caret{
+    color:var(--ink-dim);
+    font-family:'Courier New',monospace;
+    font-size:12px;
+    margin-top:3px;
+    transition:transform .2s ease;
+  }
+  .caret.open{transform:rotate(90deg);}
+
+  .subtopics{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .25s ease;
+    border-top:1px solid var(--panel-border);
+  }
+  .subtopics.open{max-height:1200px;}
+  .subtopics ul{list-style:none;margin:0;padding:10px 16px 14px 46px;}
+  .subtopics li{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:6px 0;
+    font-size:14px;
+    line-height:1.5;
+    color:var(--ink);
+  }
+  .subtopics li span.done{color:var(--ink-dim);text-decoration:line-through;text-decoration-color:#4a4a3c;}
+
+  footer{
+    margin-top:40px;
+    padding-top:16px;
+    border-top:1px solid var(--rule);
+    font-family:'Courier New',monospace;
+    font-size:11px;
+    color:var(--ink-dim);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .reset{
+    background:none;
+    border:1px solid var(--panel-border);
+    color:var(--ink-dim);
+    font-family:'Courier New',monospace;
+    font-size:11px;
+    padding:6px 10px;
+    border-radius:4px;
+    cursor:pointer;
+  }
+  .reset:hover{border-color:var(--gold-dim);color:var(--gold);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Study Checklist</p>
+    <h1>Technical Analysis of the Financial Markets</h1>
+    <p class="sub">John J. Murphy — 18 chapters, tap any box to mark it done</p>
+  </header>
+
+  <div class="progress-bar">
+    <div class="progress-row">
+      <span class="progress-label">OVERALL PROGRESS</span>
+      <span class="progress-count" id="progressCount">0 / 0</span>
+    </div>
+    <div class="track"><div class="fill" id="progressFill"></div></div>
+  </div>
+
+  <div id="content"></div>
+
+  <footer>
+    <span id="savedNote">progress resets if you reload the page</span>
+    <button class="reset" id="resetBtn">reset all</button>
+  </footer>
+
+</div>
+
+<script>
+const DATA = [
+  { part: "Part 1 — Foundations & Philosophy", chapters: [
+    { title: "1. Philosophy / Rationale of Technical Analysis", subs: [
+      "The three premises: market action discounts everything, prices move in trends, history repeats itself",
+      "Technical vs. fundamental analysis — strengths, weaknesses, and where they overlap",
+      "Criticisms of technical analysis (random walk theory, efficient market hypothesis) and Murphy's rebuttals",
+      "Technical analysis applied across markets (equities, futures, forex, bonds) and timeframes",
+      "The flexibility and adaptability of the discipline (short-term to long-term)"
+    ]},
+    { title: "2. Dow Theory", subs: [
+      "Six basic tenets of Dow Theory",
+      "The three trends: primary, secondary (intermediate), and minor",
+      "The three phases of a primary trend (accumulation, public participation, distribution)",
+      "Principle of confirmation (Industrials vs. Transportation)",
+      "Volume as a confirming factor",
+      "Trend remains in effect until clearly reversed",
+      "Criticisms and limitations of Dow Theory (lag, doesn't catch exact top/bottom)"
+    ]}
+  ]},
+  { part: "Part 2 — Chart Construction & Basic Trend Concepts", chapters: [
+    { title: "3. Chart Construction", subs: [
+      "Arithmetic vs. semi-logarithmic scaling — when to use each",
+      "Bar charts: open, high, low, close construction",
+      "Line charts and their use in simplifying noise",
+      "Candlestick charts — origins, construction, and basic interpretive value",
+      "Point-and-figure basics (expanded fully later in its own chapter)",
+      "Daily, weekly, monthly chart construction and how timeframe changes interpretation"
+    ]},
+    { title: "4. Basic Concepts of Trend", subs: [
+      "Definition of trend: series of highs/lows (uptrend, downtrend, sideways/trading range)",
+      "Three directions and three sizes of trend (major, intermediate, minor)",
+      "Support and resistance — role-reversal principle (old resistance becomes new support and vice versa)",
+      "Trendlines: construction rules, minimum touch requirements, validity tests",
+      "Channels: parallel trendlines, use for profit-taking and trend confirmation",
+      "The significance of trendline penetration (percentage and time filters)",
+      "Speed resistance lines and fan principle",
+      "Internal trendlines",
+      "Basic principles of retracements (the 50% retracement, one-third/two-thirds)"
+    ]}
+  ]},
+  { part: "Part 3 — Chart Patterns", chapters: [
+    { title: "5. Major Reversal Patterns", subs: [
+      "What defines a \"reversal\" pattern; preconditions (existing trend must exist)",
+      "Head and Shoulders (top and bottom): formation, neckline, volume behavior, price/time targets via measuring technique",
+      "Complex head and shoulders variations",
+      "Triple Tops and Bottoms",
+      "Double Tops and Bottoms — construction, volume confirmation, measuring implications",
+      "Saucers and Spikes (V formations)",
+      "The role of volume in confirming all reversal patterns",
+      "Importance of the \"breakout\" and retest of the neckline/pattern boundary"
+    ]},
+    { title: "6. Continuation Patterns", subs: [
+      "Triangles: symmetrical, ascending, descending — construction, volume, breakout bias, measuring technique",
+      "Flags and Pennants — pauses within strong trends, volume characteristics, measuring implications",
+      "Rectangles — as trading ranges, breakout confirmation",
+      "Wedges — rising and falling, distinguishing from triangles",
+      "Gaps: breakaway, runaway (measuring), and exhaustion gaps",
+      "Island reversals"
+    ]},
+    { title: "7. Volume and Open Interest", subs: [
+      "Volume as a secondary but critical confirming indicator",
+      "General rules: volume should expand in the direction of the prevailing trend",
+      "On Balance Volume (OBV) and cumulative volume lines",
+      "Open interest specifically in futures markets: definition, relationship to price and volume",
+      "Interpreting rising/falling price with rising/falling open interest (four combinations)",
+      "Volume/open interest as leading indicators of trend exhaustion"
+    ]}
+  ]},
+  { part: "Part 4 — Long-Term Perspective", chapters: [
+    { title: "8. Long-Term Charts", subs: [
+      "Use of weekly and monthly charts for perspective before drilling into daily charts",
+      "Secular (long-term, multi-year) trends",
+      "Why long-term charts reduce \"noise\" and reveal major support/resistance zones",
+      "Combining long-term chart analysis with shorter-term timing (top-down analysis)"
+    ]}
+  ]},
+  { part: "Part 5 — Moving Averages & Oscillators", chapters: [
+    { title: "9. Moving Averages", subs: [
+      "Simple Moving Average (SMA): construction and lag characteristics",
+      "Weighted and Exponential Moving Averages (EMA) — reducing lag, weighting recent data",
+      "Single moving average crossover systems (price vs. MA)",
+      "Dual and triple moving average crossover systems (e.g., golden cross/death cross)",
+      "Choosing time spans — matching MA length to cycle length",
+      "Moving averages as dynamic support/resistance",
+      "Envelopes and trading bands around moving averages",
+      "Bollinger Bands: construction, standard deviation basis, volatility interpretation, squeeze concept",
+      "Strengths/weaknesses: MAs work well in trends, poorly in sideways/choppy markets"
+    ]},
+    { title: "10. Oscillators and Contrary Opinion", subs: [
+      "Purpose of oscillators: overbought/oversold conditions, especially in non-trending markets",
+      "Momentum and Rate of Change (ROC) — construction and interpretation",
+      "Relative Strength Index (RSI) — Wilder's formula, 70/30 thresholds, failure swings, divergence",
+      "Stochastics (%K, %D) — George Lane's formula, fast vs. slow stochastics, divergence signals",
+      "MACD — construction, signal line crossovers, histogram, divergence",
+      "Divergence analysis as a common thread across oscillators",
+      "Combining trend-following tools (MAs) with oscillators to compensate for each other's weaknesses",
+      "Contrary opinion theory: Commitment of Traders (COT) reports, sentiment extremes, put/call ratios"
+    ]}
+  ]},
+  { part: "Part 6 — Point & Figure and Elliott Wave", chapters: [
+    { title: "11. Point-and-Figure Charting", subs: [
+      "Construction rules: box size, reversal amount (typically 3-box reversal)",
+      "X's and O's — recording price movement without time axis",
+      "Support/resistance, trendlines (45-degree), and breakouts on P&F charts",
+      "Horizontal and vertical price-count methods for setting price targets",
+      "Comparing P&F signals with bar chart signals for confirmation"
+    ]},
+    { title: "12. Elliott Wave Theory", subs: [
+      "Basic 5-3 wave structure (impulse waves 1–5, corrective waves A–B–C)",
+      "Wave characteristics: motive vs. corrective waves, wave personality",
+      "Fibonacci relationships within Elliott Wave (0.382, 0.500, 0.618, 1.618, etc.)",
+      "The Rule of Alternation",
+      "Degree of trend (Grand Supercycle down to subminuette) and nested wave counts",
+      "Practical difficulties: subjectivity in wave counting, common criticisms",
+      "Fibonacci time zones and ratio analysis as standalone tools"
+    ]},
+    { title: "13. Time Cycles", subs: [
+      "Definition of cycles and their categorization (long-term, seasonal, short-term, trading cycles)",
+      "Combining cycle analysis with other technical tools for timing",
+      "Seasonal tendencies in commodities and financial markets",
+      "Four-year presidential cycle (as an example of long-term cyclical analysis)",
+      "Left/right translation of cycles"
+    ]}
+  ]},
+  { part: "Part 7 — Systems, Money Management & Computers", chapters: [
+    { title: "14. Computers and Trading Systems", subs: [
+      "Role of computers/software in systematizing technical analysis",
+      "Trend-following systems vs. countertrend (oscillator-based) systems",
+      "Backtesting and optimization — and the danger of over-optimization (curve-fitting)",
+      "Walk-forward analysis and out-of-sample testing",
+      "Mechanical system design principles"
+    ]},
+    { title: "15. Money Management and Trading Tactics", subs: [
+      "Position sizing principles",
+      "Risk/reward ratio requirements before entering trades",
+      "Diversification across markets and systems",
+      "Stop-loss placement philosophy (technical stops vs. arbitrary stops)",
+      "Trading tactics: pyramiding, scaling in/out",
+      "The psychological discipline required to follow a system consistently"
+    ]}
+  ]},
+  { part: "Part 8 — Intermarket and Broader Market Analysis", chapters: [
+    { title: "16. Intermarket Analysis", subs: [
+      "The core premise: no market moves in isolation — all major asset classes are interrelated",
+      "Relationship between bonds, stocks, and commodities (the classic Murphy intermarket model)",
+      "The US Dollar's relationship with commodities (particularly gold) and bond yields",
+      "Using one market as a leading indicator for another",
+      "Global intermarket relationships and how they shift across economic cycles",
+      "Practical application: using intermarket signals as a filter/confluence tool alongside chart-based systems"
+    ]},
+    { title: "17. Stock Market Indicators / Stock Rotation (Sector Analysis)", subs: [
+      "Advance/Decline line and market breadth indicators",
+      "New Highs–New Lows Index",
+      "Relative strength analysis between sectors/stocks vs. a benchmark index",
+      "Sector rotation theory across the business cycle",
+      "Using group/sector strength to select individual stocks"
+    ]}
+  ]},
+  { part: "Part 9 — Synthesis", chapters: [
+    { title: "18. Putting It All Together — Developing a Trading/Investing Strategy", subs: [
+      "Top-down analytical approach: long-term → intermediate → short-term",
+      "Combining chart patterns, trend analysis, moving averages, oscillators, volume, and intermarket context",
+      "Building a personal trading plan and checklist",
+      "Avoiding tool overload — selecting a complementary, non-redundant toolkit",
+      "Continuous review and adaptation of a system over time"
+    ]}
+  ]}
+];
+
+const CHECK_SVG = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+let state = {};
+const content = document.getElementById('content');
+const progressFill = document.getElementById('progressFill');
+const progressCount = document.getElementById('progressCount');
+const savedNote = document.getElementById('savedNote');
+
+function keyFor(ci, si){ return si === null ? `ch-${ci}` : `ch-${ci}-sub-${si}`; }
+
+function toggle(key){
+  state[key] = !state[key];
+  save();
+}
+
+function save(){
+  try{
+    localStorage.setItem('murphy-checklist-state', JSON.stringify(state));
+    savedNote.textContent = 'progress saved to this browser';
+  }catch(e){
+    savedNote.textContent = 'progress will not persist in this view';
+  }
+}
+
+function load(){
+  try{
+    const raw = localStorage.getItem('murphy-checklist-state');
+    if(raw) state = JSON.parse(raw);
+  }catch(e){ /* ignore, start fresh */ }
+}
+
+function build(){
+  let ci = 0;
+  content.innerHTML = '';
+  DATA.forEach(section => {
+    const partEl = document.createElement('div');
+    partEl.className = 'part-title';
+    partEl.innerHTML = section.part;
+    content.appendChild(partEl);
+
+    section.chapters.forEach(ch => {
+      const chapterIndex = ci++;
+      const chEl = document.createElement('div');
+      chEl.className = 'chapter';
+
+      const head = document.createElement('div');
+      head.className = 'chapter-head';
+
+      const box = document.createElement('div');
+      box.className = 'box';
+      box.innerHTML = CHECK_SVG;
+
+      const title = document.createElement('div');
+      title.className = 'chapter-title';
+      title.textContent = ch.title;
+
+      const caret = document.createElement('div');
+      caret.className = 'caret';
+      caret.textContent = '▸';
+
+      head.appendChild(box);
+      head.appendChild(title);
+      head.appendChild(caret);
+      chEl.appendChild(head);
+
+      const subsWrap = document.createElement('div');
+      subsWrap.className = 'subtopics';
+      const ul = document.createElement('ul');
+
+      ch.subs.forEach((sub, si) => {
+        const li = document.createElement('li');
+        const sbox = document.createElement('div');
+        sbox.className = 'box sub-box';
+        sbox.innerHTML = CHECK_SVG;
+        const span = document.createElement('span');
+        span.textContent = sub;
+
+        sbox.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggle(keyFor(chapterIndex, si));
+          renderStates();
+        });
+
+        li.appendChild(sbox);
+        li.appendChild(span);
+        ul.appendChild(li);
+      });
+
+      subsWrap.appendChild(ul);
+      chEl.appendChild(subsWrap);
+
+      box.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggle(keyFor(chapterIndex, null));
+        renderStates();
+      });
+
+      head.addEventListener('click', () => {
+        subsWrap.classList.toggle('open');
+        caret.classList.toggle('open');
+      });
+
+      content.appendChild(chEl);
+
+      chEl._refs = { box, title, ul, chapterIndex };
+    });
+  });
+}
+
+function renderStates(){
+  let total = 0, done = 0;
+
+  document.querySelectorAll('.chapter').forEach(chEl => {
+    const { box, title, ul, chapterIndex } = chEl._refs;
+    const chChecked = !!state[keyFor(chapterIndex, null)];
+    box.classList.toggle('checked', chChecked);
+    title.classList.toggle('done', chChecked);
+    total++; if(chChecked) done++;
+
+    ul.querySelectorAll('li').forEach((li, si) => {
+      const sbox = li.querySelector('.box');
+      const span = li.querySelector('span');
+      const checked = !!state[keyFor(chapterIndex, si)];
+      sbox.classList.toggle('checked', checked);
+      span.classList.toggle('done', checked);
+      total++; if(checked) done++;
+    });
+  });
+
+  progressCount.textContent = `${done} / ${total}`;
+  progressFill.style.width = total ? `${(done/total)*100}%` : '0%';
+}
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if(!confirm('Reset all progress? This cannot be undone.')) return;
+  state = {};
+  save();
+  renderStates();
+});
+
+build();
+load();
+renderStates();
+</script>
+</body>
+</html>
